@@ -26,7 +26,20 @@ fun increment(by: U256): U256 {
 }
 ```
 
-**Kotlin → Typed IR → Yul → Shanghai EVM bytecode**
+## Compilation path
+
+```mermaid
+flowchart LR
+    K["Kotlin contract"] --> I["Typed IR"]
+    I --> Y["Yul"]
+    Y --> E["Shanghai EVM"]
+    classDef source fill:#29213d,stroke:#b59aff,color:#f4f1ff
+    classDef middle fill:#1d2335,stroke:#a8b9f2,color:#f4f1ff
+    classDef target fill:#232039,stroke:#c3b5f5,color:#f4f1ff
+    class K source
+    class I,Y middle
+    class E target
+```
 
 Velm checks the supported contract language before emitting Yul; pinned solc-js produces EVM bytecode. This is a compiler preview, not general Kotlin on Ethereum.
 
@@ -35,11 +48,30 @@ Velm checks the supported contract language before emitting Yul; pinned solc-js 
 - [Velm Handbook](https://github.com/velm-lab/handbook) — development workflow, engineering controls and release policy.
 - **Compiler source — publication pending owner review.** The compiler repository, quickstart and executable examples will be linked here after publication.
 
-## Current scope
+## Available in the local preview
 
-Scalar state, address-keyed and two-address-key mappings, checked arithmetic, scalar events and a fixed-supply core ERC20 example. General Kotlin, optional string metadata, external calls and deployment are outside the current preview.
+| Capability | Current boundary |
+| --- | --- |
+| State and arithmetic | Scalar storage, checked `U256` arithmetic and explicit rejection on invalid operations |
+| Address-based ledgers | `Address → U256` and `Address → Address → U256` mappings |
+| Events | Scalar arguments and indexed fields |
+| Core ERC20 example | Fixed supply; `totalSupply`, `balanceOf`, `transfer`, `approve`, `allowance`, `transferFrom`; `Transfer` and `Approval` events |
+| Developer tools | CLI and JVM compilation, project initialization and editable local contract tests |
 
-The local developer-preview checks have passed on macOS arm64 with JDK17/21, including installed-user and independent native execution checks. Source publication and a new hosted Linux CI run are pending. No Maven Central/Gradle Plugin Portal package or downloadable release is available yet.
+**Experimental, restricted Kotlin.** General Kotlin, optional token string metadata, external contract calls, permit and mint/burn extensions are unsupported. Public-chain deployment is not provided. The core ERC20 example is not an audit, an OpenZeppelin replacement or a production-readiness claim.
+
+Local developer-preview checks have passed on macOS arm64 with JDK17/21, including installed-user journeys and independent native execution. The frozen candidate still needs owner approval for source publication and a new hosted Linux CI run. There is no Maven Central/Gradle Plugin Portal package or downloadable release yet.
+
+## Roadmap
+
+| Status | Work | Evidence or next decision |
+| --- | --- | --- |
+| Completed locally | Restricted compiler, core ERC20 example and first-user verification | Local checks completed; scope and platform limits apply |
+| Published | Organization introduction and independent handbook | Documentation repositories are publicly accessible |
+| In progress | Developer-preview publication preparation | Source candidate frozen; owner review pending. New hosted Linux CI follows approved upload |
+| Under consideration | Further contract-language coverage and broader platform qualification | Scope, acceptance checks and priority require review; no committed dates |
+
+Documentation publication does not publish the compiler or authorize package releases. Future features are proposals until their scope is reviewed.
 
 ## Maintenance and rights
 
