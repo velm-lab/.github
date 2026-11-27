@@ -1,8 +1,34 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/velm-lab/.github/main/profile/assets/velm-banner.png" alt="Velm butterfly emblem. Familiar language. New territory. Kotlin to Yul to EVM." width="1500">
+</p>
+
 # Velm
 
 **Kotlin contracts. Ethereum bytecode.**
 
 Velm is an experimental Kotlin-to-EVM compiler for Ethereum smart contracts. It compiles a restricted Kotlin contract language through typed IR and Yul to Shanghai EVM bytecode.
+
+## Write contracts in Kotlin
+
+A small example from the current restricted contract language:
+
+```kotlin
+import dev.velm.api.*
+
+@View
+fun get(): U256 = load(0)
+
+@External
+fun increment(by: U256): U256 {
+    val next = add(load(0), by)
+    store(0, next)
+    return next
+}
+```
+
+**Kotlin → Typed IR → Yul → Shanghai EVM bytecode**
+
+Velm checks the supported contract language before emitting Yul; pinned solc-js produces EVM bytecode. This is a compiler preview, not general Kotlin on Ethereum.
 
 ## Explore
 
